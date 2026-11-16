@@ -6,20 +6,7 @@ This is a ground-up 1.0 rewrite: Vue 3 + Vite 8 + TypeScript, a namespaced desig
 
 ---
 
-## Support & Sponsorship
-
-This package is maintained by **Hemant Rao**. If you find `vue-chartjs-ui-form` useful in your projects, please consider supporting the work:
-
-| Platform | Link |
-| --- | --- |
-| **OdioBook** | [odiobook.com/hemant-rao](https://odiobook.com/hemant-rao) |
-| **GitHub Sponsors** | [github.com/sponsors/hemant-rao](https://github.com/sponsors/hemant-rao) |
-| **npm profile** | [npmjs.com/~mrhrao](https://www.npmjs.com/~mrhrao) |
-| **GitHub** | [github.com/hemant-rao](https://github.com/hemant-rao) |
-
-Your support helps keep this and other packages (like [ai-agent-bell](https://github.com/hemant-rao/ai-agent-bell)) secure, accessible, and actively maintained.
-
-OdioBook is an AI voice, video, and book-reading platform with voice cloning, text to speech, audiobook production, and browser media tools. Learn more at [odiobook.com](https://odiobook.com).
+> **Sponsored by [Odio Book](https://odiobook.com)** — the all-in-one AI video & audio studio: AI video editing, auto subtitles, scene detection, voice generation and text-to-speech, all in the browser. Odio Book funds the time that goes into this package. **[Try it free →](https://odiobook.com)**
 
 ---
 
@@ -330,10 +317,43 @@ dist-lib/
 
 ---
 
+## Support this project
+
+`vue-chartjs-ui-form` is free and MIT-licensed, built and maintained in my own time. If it saved you a day of work — or your company ships it in production — you can back its maintenance:
+
+[![Sponsor on GitHub](https://img.shields.io/badge/Sponsor-%E2%9D%A4-db61a2?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/hemant-rao)
+&nbsp;
+[![Star on GitHub](https://img.shields.io/github/stars/hemant-rao/vue-chartjs-ui-form?style=for-the-badge&logo=github&color=444)](https://github.com/hemant-rao/vue-chartjs-ui-form)
+
+**[Become a sponsor](https://github.com/sponsors/hemant-rao)** — one-time or monthly, any amount.
+
+Sponsorship funds bug fixes, new features and keeping the docs honest. Starring the repo and reporting issues helps just as much.
+
+---
+
+## Sponsor: Odio Book
+
+Maintenance of this package is sponsored by **[Odio Book](https://odiobook.com)**, built by the same developer.
+
+**[Odio Book](https://odiobook.com) is an all-in-one AI video & audio studio that runs in your browser** — describe the edit in plain English and it happens. No install, no watermarks, and your files never leave the tab.
+
+| | |
+| --- | --- |
+| **[AI Video Editor](https://odiobook.com)** | Plain-English editing instead of a timeline |
+| **[AI Subtitles](https://odiobook.com)** | Auto-generate and burn in subtitles |
+| **[AI Scene Detection](https://odiobook.com)** | Find cuts, export clips, chapters or a cut list |
+| **[AI Voice Generator](https://odiobook.com)** | Natural speech in 7 languages, plus text-to-speech |
+| **[Voice Studio](https://odiobook.com)** | Multi-character scripts into finished audio |
+| **Manual toolkit** | Trim, merge, convert, resize, compress, stabilize, add music |
+
+**[Start free at odiobook.com](https://odiobook.com)**
+
+If this package saved you time, the best thank-you is giving Odio Book a spin — it is what keeps this library maintained.
+
+---
+
 ## License
 
 MIT © [Hemant Rao](https://github.com/hemant-rao)
-
-Support the project: [OdioBook](https://odiobook.com/hemant-rao) · [GitHub Sponsors](https://github.com/sponsors/hemant-rao).
 
 Contributions, issues and feature requests are welcome at [github.com/hemant-rao/vue-chartjs-ui-form](https://github.com/hemant-rao/vue-chartjs-ui-form).

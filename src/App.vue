@@ -318,7 +318,7 @@ const stats = [
       </div>
       <p>Vue 3 · Chart.js 4 · MIT licensed · Built for people who ship charts.</p>
       <div class="footer__links">
-        <a href="https://odiobook.com/hemant-rao" target="_blank" rel="noreferrer">Support OdioBook</a>
+        <a href="https://odiobook.com" target="_blank" rel="noreferrer">Support OdioBook</a>
         <a href="https://github.com/sponsors/hemant-rao" target="_blank" rel="noreferrer">Sponsor</a>
         <a href="#top">Back to top ↑</a>
       </div>

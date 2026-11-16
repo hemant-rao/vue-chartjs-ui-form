@@ -1,6 +1,6 @@
 {
   "name": "vue-chartjs-ui-form",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": false,
   "type": "module",
   "description": "A polished Vue 3 + Chart.js chart studio: live chart builder with data editor, deep style controls, JSON import/export, presets, share links, undo/redo/reset, combine mode and Excel support.",
@@ -95,7 +95,7 @@
   "funding": [
     {
       "type": "odiobook",
-      "url": "https://odiobook.com/hemant-rao"
+      "url": "https://odiobook.com"
     },
     {
       "type": "individual",

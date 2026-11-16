@@ -50,7 +50,7 @@ export * from './lib/utils';
 export { Chart } from './lib/chartjs';
 export type * from './types/chart';
 
-export const version = '1.0.1';
+export const version = '1.0.2';
 
 const components = {
   ChartStudio,
