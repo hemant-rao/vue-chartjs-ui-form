@@ -6,6 +6,23 @@ This is a ground-up 1.0 rewrite: Vue 3 + Vite 8 + TypeScript, a namespaced desig
 
 ---
 
+## Support & Sponsorship
+
+This package is maintained by **Hemant Rao**. If you find `vue-chartjs-ui-form` useful in your projects, please consider supporting the work:
+
+| Platform | Link |
+| --- | --- |
+| **OdioBook** | [odiobook.com/hemant-rao](https://odiobook.com/hemant-rao) |
+| **GitHub Sponsors** | [github.com/sponsors/hemant-rao](https://github.com/sponsors/hemant-rao) |
+| **npm profile** | [npmjs.com/~mrhrao](https://www.npmjs.com/~mrhrao) |
+| **GitHub** | [github.com/hemant-rao](https://github.com/hemant-rao) |
+
+Your support helps keep this and other packages (like [ai-agent-bell](https://github.com/hemant-rao/ai-agent-bell)) secure, accessible, and actively maintained.
+
+OdioBook is an AI voice, video, and book-reading platform with voice cloning, text to speech, audiobook production, and browser media tools. Learn more at [odiobook.com](https://odiobook.com).
+
+---
+
 ## Highlights
 
 - **Ten chart types** — bar, stacked bar, line, **combination (mixed)**, doughnut, pie, polar area, radar, bubble and scatter, rendered with real Chart.js. A combination mixes any of six cartesian series — bar, line, area, stepped line, scatter and bubble — on one canvas, with per-dataset type, Y-axis (left/right `y1`) and drawing order. Pie, doughnut, polar area and radar are radial and cannot share a cartesian canvas, so they show as disabled options with clear reasons. The "100+ charts" figure refers to community Chart.js plugins (boxplot, treemap, sankey, matrix, wordcloud, financial, etc.); they need their own package plus `Chart.register(...)` and are deliberately not bundled into the core picker.
@@ -174,6 +191,8 @@ Notes:
 - Imported configs are normalized with safe defaults, so partial configs still render.
 - **Excel / CSV import** — from the Data editor, import a spreadsheet whose first row is headers (`Label`, then one column per dataset) and whose first column holds category labels. Numeric cells become values; `"x,y"` / `"x,y,r"` cells become scatter/bubble points. **Export** downloads the current data as `.xlsx`.
 
+> **Excel safety:** the bundled SheetJS (`xlsx`) reader has a known upstream high-severity advisory (ReDoS and prototype pollution) with no fixed release yet. The parser guards prototype pollution, validates cells and caps rows/columns, but avoid opening untrusted `.xlsx` / `.xls` files until the upstream fix lands. Normal spreadsheets and CSV files are unaffected.
+
 Share links use the hash prefix `#c=` followed by URL-safe base64-encoded JSON. They take precedence over autosaved state on load, so a shared chart always opens exactly as shared. Editing a shared chart clears the stale hash, so later reloads use the newer autosave.
 
 ---
@@ -266,7 +285,7 @@ npm run dev          # landing page + studio at http://localhost:5173
 
 ### Testing
 
-The project has **213 unit tests** and **16 end-to-end scenarios**:
+The project has **225 unit tests** and **18 end-to-end scenarios**:
 
 - Unit coverage: config normalization, stacked-bar inference, validation, import/export, share encoding, presets, history debouncing, theme helpers, every UI component (data cards, style editor, JSON viewer/panel, dialogs, preview, toasts, glyphs and thumbnails) and full studio interactions, including mixed/combination charts and Excel import/export.
 - E2E coverage: painted canvas, all ten chart types including combination, live data edits, add/remove labels and datasets, undo/redo, style controls, JSON import validation, Excel import/export, presets, custom preset persistence, share-link restore, theme persistence, autosave reload, keyboard shortcuts, PNG/JSON downloads, fullscreen and mobile tab flow with overflow checks.
@@ -278,7 +297,7 @@ $env:PW_CHANNEL = 'msedge'
 npm run test:e2e
 ```
 
-TypeScript is pinned to `5.9.x`: the current `vue-tsc` release still targets the TypeScript 5 compiler API, so TypeScript 7 cannot type-check `.vue` files yet. All other dependencies are kept on their latest releases, and npm `overrides` pin patched `glob`/`minimatch` versions so `npm audit` reports zero vulnerabilities.
+TypeScript is pinned to `5.9.x`: the current `vue-tsc` release still targets the TypeScript 5 compiler API, so TypeScript 7 cannot type-check `.vue` files yet. All other dependencies are kept on their latest releases, and npm `overrides` pin patched `glob`/`minimatch` versions. The production dependency tree reports zero vulnerabilities (`npm audit --omit=dev`); the bundled Excel reader is covered by the safety note above.
 
 ---
 
@@ -314,5 +333,7 @@ dist-lib/
 ## License
 
 MIT © [Hemant Rao](https://github.com/hemant-rao)
+
+Support the project: [OdioBook](https://odiobook.com/hemant-rao) · [GitHub Sponsors](https://github.com/sponsors/hemant-rao).
 
 Contributions, issues and feature requests are welcome at [github.com/hemant-rao/vue-chartjs-ui-form](https://github.com/hemant-rao/vue-chartjs-ui-form).
