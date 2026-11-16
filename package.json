@@ -1,65 +1,93 @@
 {
   "name": "vue-chartjs-ui-form",
-  "version": "0.1.1",
+  "version": "1.0.0",
   "private": false,
-  "scripts": {
-    "serve": "vue-cli-service serve",
-    "build": "vue-cli-service build",
-    "lint": "vue-cli-service lint"
+  "type": "module",
+  "description": "A polished Vue 3 + Chart.js chart studio: live chart builder with data editor, deep style controls, JSON import/export, presets, share links, undo/redo/reset, combine mode and Excel support.",
+  "main": "./dist-lib/vue-chartjs-ui-form.umd.cjs",
+  "module": "./dist-lib/vue-chartjs-ui-form.js",
+  "types": "./dist-lib/index.d.ts",
+  "style": "./dist-lib/style.css",
+  "exports": {
+    ".": {
+      "types": "./dist-lib/index.d.ts",
+      "import": "./dist-lib/vue-chartjs-ui-form.js",
+      "require": "./dist-lib/vue-chartjs-ui-form.umd.cjs"
+    },
+    "./style.css": "./dist-lib/style.css",
+    "./package.json": "./package.json"
   },
-  "dependencies": {
-    "bootstrap": "^5.3.3",
-    "chart.js": "^4.4.4",
-    "core-js": "^3.8.3",
-    "vue": "^3.2.13",
-    "vue-chartjs": "^5.3.1"
+  "files": [
+    "dist-lib"
+  ],
+  "sideEffects": [
+    "**/*.css",
+    "./src/lib/chartjs.ts",
+    "./dist-lib/vue-chartjs-ui-form.js",
+    "./dist-lib/vue-chartjs-ui-form.umd.cjs"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run typecheck && vite build",
+    "build:lib": "vite build --config vite.lib.config.ts && npm run build:types && node scripts/check-dist.mjs",
+    "build:types": "vue-tsc -p tsconfig.build.json --declaration --emitDeclarationOnly --outDir dist-lib && node scripts/clean-dts.mjs dist-lib",
+    "preview": "vite preview",
+    "typecheck": "vue-tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui"
+  },
+  "peerDependencies": {
+    "chart.js": "^4.4.0",
+    "vue": "^3.5.0",
+    "vue-chartjs": "^5.3.0"
   },
   "devDependencies": {
-    "@babel/core": "^7.12.16",
-    "@babel/eslint-parser": "^7.12.16",
-    "@vue/cli-plugin-babel": "~5.0.0",
-    "@vue/cli-plugin-eslint": "~5.0.0",
-    "@vue/cli-service": "~5.0.0",
-    "eslint": "^7.32.0",
-    "eslint-plugin-vue": "^8.0.3"
+    "@fontsource-variable/inter": "^5.3.0",
+    "@lucide/vue": "^1.73.0",
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.6",
+    "@vitejs/plugin-vue": "^6.0.11",
+    "@vue/server-renderer": "3.5.0",
+    "@vue/test-utils": "^2.6.0",
+    "chart.js": "^4.4.4",
+    "jsdom": "^31.0.1",
+    "typescript": "~5.9.3",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.0",
+    "vue": "3.5.0",
+    "vue-chartjs": "^5.3.1",
+    "vue-tsc": "^3.3.14",
+    "xlsx": "^0.18.5"
   },
-  "eslintConfig": {
-    "root": true,
-    "env": {
-      "node": true
-    },
-    "extends": [
-      "plugin:vue/vue3-essential",
-      "eslint:recommended"
-    ],
-    "parserOptions": {
-      "parser": "@babel/eslint-parser"
-    },
-    "rules": {}
+  "overrides": {
+    "glob": "^14.0.6",
+    "minimatch": "^11.0.8"
   },
-  "browserslist": [
-    "> 1%",
-    "last 2 versions",
-    "not dead",
-    "not ie 11"
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "keywords": [
+    "vue",
+    "vue3",
+    "chart.js",
+    "chartjs",
+    "chart",
+    "chart-builder",
+    "chart-editor",
+    "form",
+    "ui",
+    "data",
+    "visualization",
+    "dashboard"
   ],
-  "description": "A Vue.js component for creating and customizing Chart.js charts with a user-friendly form.",
-  "main": "index.js",
+  "author": "Hemant Rao",
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/hemant-rao/vue-chartjs-ui-form.git"
   },
-  "keywords": [
-    "vue",
-    "chart.js",
-    "chart",
-    "form",
-    "ui",
-    "data",
-    "visualization"
-  ],
-  "author": "Hemant Rao",
-  "license": "ISC",
   "bugs": {
     "url": "https://github.com/hemant-rao/vue-chartjs-ui-form/issues"
   },

@@ -1,0 +1,536 @@
+/* ==========================================================================
+   Vue Chart Studio — design tokens & shared primitives
+   Everything is namespaced with `cs-` so the studio can live inside any app.
+   ========================================================================== */
+
+.cs-root,
+.cs-portal {
+  --cs-bg: #eef2f7;
+  --cs-bg-soft: #f6f8fb;
+  --cs-surface: #ffffff;
+  --cs-surface-2: #f8fafc;
+  --cs-surface-3: #f1f5f9;
+  --cs-surface-raised: #ffffff;
+  --cs-border: rgba(15, 23, 42, 0.08);
+  --cs-border-strong: rgba(15, 23, 42, 0.14);
+  --cs-text: #0f172a;
+  --cs-text-secondary: #475569;
+  --cs-muted: #64748b;
+  --cs-faint: #94a3b8;
+  --cs-accent: #6366f1;
+  --cs-accent-strong: #4f46e5;
+  --cs-accent-soft: rgba(99, 102, 241, 0.12);
+  --cs-accent-contrast: #ffffff;
+  --cs-success: #059669;
+  --cs-success-soft: rgba(16, 185, 129, 0.12);
+  --cs-warning: #d97706;
+  --cs-warning-soft: rgba(245, 158, 11, 0.14);
+  --cs-danger: #dc2626;
+  --cs-danger-soft: rgba(239, 68, 68, 0.12);
+  --cs-ring: rgba(99, 102, 241, 0.38);
+  --cs-paper: #ffffff;
+  --cs-grid: rgba(15, 23, 42, 0.05);
+  --cs-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --cs-shadow-md: 0 14px 40px -18px rgba(15, 23, 42, 0.25);
+  --cs-shadow-lg: 0 40px 100px -32px rgba(15, 23, 42, 0.38);
+  --cs-radius-xl: 24px;
+  --cs-radius-lg: 18px;
+  --cs-radius-md: 12px;
+  --cs-radius-sm: 9px;
+  --cs-font: 'Inter Variable', 'Inter', 'Segoe UI Variable Text', 'Segoe UI',
+    system-ui, -apple-system, sans-serif;
+  --cs-mono: 'JetBrains Mono', 'SFMono-Regular', 'Cascadia Code', Consolas,
+    'Liberation Mono', monospace;
+  --cs-header-gradient: linear-gradient(
+    120deg,
+    rgba(99, 102, 241, 0.1),
+    rgba(6, 182, 212, 0.06) 48%,
+    transparent 78%
+  );
+
+  color-scheme: light;
+  font-family: var(--cs-font);
+  color: var(--cs-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+.cs-root[data-theme='dark'],
+.cs-portal[data-theme='dark'] {
+  --cs-bg: #060a14;
+  --cs-bg-soft: #080e1c;
+  --cs-surface: #0c1322;
+  --cs-surface-2: #101a2d;
+  --cs-surface-3: #16213a;
+  --cs-surface-raised: #111b30;
+  --cs-border: rgba(148, 163, 184, 0.12);
+  --cs-border-strong: rgba(148, 163, 184, 0.24);
+  --cs-text: #f1f5f9;
+  --cs-text-secondary: #cbd5e1;
+  --cs-muted: #94a3b8;
+  --cs-faint: #64748b;
+  --cs-accent: #818cf8;
+  --cs-accent-strong: #a5b4fc;
+  --cs-accent-soft: rgba(129, 140, 248, 0.16);
+  --cs-accent-contrast: #0b1020;
+  --cs-success: #34d399;
+  --cs-success-soft: rgba(52, 211, 153, 0.14);
+  --cs-warning: #fbbf24;
+  --cs-warning-soft: rgba(251, 191, 36, 0.14);
+  --cs-danger: #f87171;
+  --cs-danger-soft: rgba(248, 113, 113, 0.14);
+  --cs-ring: rgba(129, 140, 248, 0.5);
+  --cs-paper: #ffffff;
+  --cs-grid: rgba(148, 163, 184, 0.06);
+  --cs-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --cs-shadow-md: 0 22px 60px -24px rgba(0, 0, 0, 0.75);
+  --cs-shadow-lg: 0 60px 140px -40px rgba(0, 0, 0, 0.85);
+  --cs-header-gradient: linear-gradient(
+    120deg,
+    rgba(99, 102, 241, 0.18),
+    rgba(6, 182, 212, 0.08) 48%,
+    transparent 80%
+  );
+
+  color-scheme: dark;
+}
+
+.cs-root *,
+.cs-root *::before,
+.cs-root *::after,
+.cs-portal *,
+.cs-portal *::before,
+.cs-portal *::after {
+  box-sizing: border-box;
+}
+
+.cs-root button,
+.cs-root input,
+.cs-root select,
+.cs-root textarea,
+.cs-portal button,
+.cs-portal input,
+.cs-portal select,
+.cs-portal textarea {
+  font: inherit;
+  color: inherit;
+}
+
+.cs-root button,
+.cs-portal button {
+  cursor: pointer;
+}
+
+.cs-root :focus-visible,
+.cs-portal :focus-visible {
+  outline: 2px solid var(--cs-accent);
+  outline-offset: 2px;
+}
+
+.cs-root ::selection,
+.cs-portal ::selection {
+  background: var(--cs-accent-soft);
+  color: var(--cs-text);
+}
+
+/* Scrollbars ------------------------------------------------------------- */
+.cs-root *,
+.cs-portal * {
+  scrollbar-width: thin;
+  scrollbar-color: var(--cs-border-strong) transparent;
+}
+
+.cs-root ::-webkit-scrollbar,
+.cs-portal ::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+.cs-root ::-webkit-scrollbar-thumb,
+.cs-portal ::-webkit-scrollbar-thumb {
+  background: var(--cs-border-strong);
+  border-radius: 99px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+.cs-root ::-webkit-scrollbar-track,
+.cs-portal ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Buttons ---------------------------------------------------------------- */
+.cs-btn {
+  --cs-btn-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: var(--cs-btn-height);
+  padding: 0 13px;
+  border: 1px solid var(--cs-border);
+  border-radius: var(--cs-radius-sm);
+  background: var(--cs-surface);
+  color: var(--cs-text-secondary);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  box-shadow: var(--cs-shadow-sm);
+  transition:
+    background 0.16s ease,
+    border-color 0.16s ease,
+    color 0.16s ease,
+    box-shadow 0.16s ease,
+    transform 0.16s ease;
+}
+
+.cs-btn:hover:not(:disabled) {
+  background: var(--cs-surface-2);
+  border-color: var(--cs-border-strong);
+  color: var(--cs-text);
+}
+
+.cs-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.cs-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.cs-btn svg {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 auto;
+}
+
+.cs-btn--primary {
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--cs-accent), var(--cs-accent-strong));
+  color: #ffffff;
+  box-shadow: 0 10px 24px -12px var(--cs-accent);
+}
+
+.cs-root[data-theme='dark'] .cs-btn--primary,
+.cs-portal[data-theme='dark'] .cs-btn--primary {
+  color: #0b1020;
+  background: linear-gradient(135deg, #a5b4fc, #818cf8);
+}
+
+.cs-btn--primary:hover:not(:disabled) {
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--cs-accent-strong), var(--cs-accent));
+  border-color: transparent;
+}
+
+.cs-root[data-theme='dark'] .cs-btn--primary:hover:not(:disabled),
+.cs-portal[data-theme='dark'] .cs-btn--primary:hover:not(:disabled) {
+  color: #0b1020;
+}
+
+.cs-btn--ghost {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.cs-btn--ghost:hover:not(:disabled) {
+  background: var(--cs-surface-3);
+  border-color: transparent;
+}
+
+.cs-btn--subtle {
+  background: var(--cs-surface-3);
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.cs-btn--danger {
+  color: var(--cs-danger);
+}
+
+.cs-btn--danger:hover:not(:disabled) {
+  background: var(--cs-danger-soft);
+  border-color: transparent;
+  color: var(--cs-danger);
+}
+
+.cs-btn--sm {
+  --cs-btn-height: 32px;
+  padding: 0 10px;
+  font-size: 12px;
+  border-radius: 8px;
+}
+
+.cs-btn--sm svg {
+  width: 14px;
+  height: 14px;
+}
+
+.cs-btn--icon {
+  width: var(--cs-btn-height);
+  padding: 0;
+}
+
+.cs-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--cs-muted);
+  transition:
+    background 0.16s ease,
+    color 0.16s ease,
+    border-color 0.16s ease;
+}
+
+.cs-icon-btn:hover:not(:disabled) {
+  background: var(--cs-surface-3);
+  color: var(--cs-text);
+}
+
+.cs-icon-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.cs-icon-btn svg {
+  width: 17px;
+  height: 17px;
+}
+
+.cs-icon-btn--bordered {
+  border-color: var(--cs-border);
+  background: var(--cs-surface);
+  box-shadow: var(--cs-shadow-sm);
+}
+
+/* Inputs ----------------------------------------------------------------- */
+.cs-input,
+.cs-select,
+.cs-textarea {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--cs-border);
+  border-radius: var(--cs-radius-sm);
+  background: var(--cs-surface);
+  color: var(--cs-text);
+  font-size: 13px;
+  line-height: 1.4;
+  transition:
+    border-color 0.16s ease,
+    box-shadow 0.16s ease,
+    background 0.16s ease;
+}
+
+.cs-input,
+.cs-select {
+  height: 38px;
+  padding: 0 11px;
+}
+
+.cs-textarea {
+  padding: 11px 12px;
+  resize: vertical;
+}
+
+.cs-input::placeholder,
+.cs-textarea::placeholder {
+  color: var(--cs-faint);
+}
+
+.cs-input:hover,
+.cs-select:hover,
+.cs-textarea:hover {
+  border-color: var(--cs-border-strong);
+}
+
+.cs-input:focus,
+.cs-select:focus,
+.cs-textarea:focus {
+  outline: none;
+  border-color: var(--cs-accent);
+  box-shadow: 0 0 0 3px var(--cs-accent-soft);
+}
+
+.cs-input--sm {
+  height: 34px;
+  font-size: 12.5px;
+}
+
+.cs-select {
+  appearance: none;
+  padding-right: 32px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+}
+
+.cs-input[type='color'] {
+  padding: 3px;
+  cursor: pointer;
+}
+
+.cs-input[type='color']::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.cs-input[type='color']::-webkit-color-swatch {
+  border: none;
+  border-radius: 6px;
+}
+
+.cs-input[type='range'] {
+  height: 22px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  accent-color: var(--cs-accent);
+  cursor: pointer;
+}
+
+.cs-input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--cs-accent);
+  cursor: pointer;
+}
+
+/* Misc primitives -------------------------------------------------------- */
+.cs-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 99px;
+  background: var(--cs-surface-3);
+  color: var(--cs-text-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.cs-badge--accent {
+  background: var(--cs-accent-soft);
+  color: var(--cs-accent-strong);
+}
+
+.cs-badge--live {
+  background: var(--cs-success-soft);
+  color: var(--cs-success);
+}
+
+.cs-live-dot {
+  position: relative;
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.cs-live-dot::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  opacity: 0;
+  animation: cs-ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.cs-divider {
+  width: 1px;
+  height: 22px;
+  background: var(--cs-border);
+  flex: 0 0 auto;
+}
+
+.cs-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.cs-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border: 1px solid var(--cs-border-strong);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  background: var(--cs-surface-2);
+  color: var(--cs-muted);
+  font-family: var(--cs-mono);
+  font-size: 10px;
+  line-height: 1;
+}
+
+/* Animation -------------------------------------------------------------- */
+@keyframes cs-ping {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.7;
+  }
+  70%,
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+@keyframes cs-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cs-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-root *,
+  .cs-portal *,
+  .cs-root *::before,
+  .cs-root *::after,
+  .cs-portal *::before,
+  .cs-portal *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
